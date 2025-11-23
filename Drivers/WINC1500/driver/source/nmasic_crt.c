@@ -42,7 +42,7 @@
  *
  */
 #ifdef CORTUS_APP
-#include "common\include\nm_common.h"
+#include "common/include/nm_common.h"
 #include "driver\source\nmbus.h"
 #include "bsp\include\nm_bsp.h"
 #include "driver\source\nmasic.h"

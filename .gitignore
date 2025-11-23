@@ -1,3 +1,4 @@
 *.ioc 
 *.*project 
 .settings/
+*private.h

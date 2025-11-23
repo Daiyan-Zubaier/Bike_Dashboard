@@ -315,12 +315,12 @@ sint8 nm_drv_init_start(void * arg)
 
 	ret = wait_for_bootrom(u8Mode);
 	if (M2M_SUCCESS != ret) {
-		goto ERR2;
+		goto ERR1;
 	}
 
 	ret = wait_for_firmware_start(u8Mode);
 	if (M2M_SUCCESS != ret) {
-		goto ERR2;
+		goto ERR1;
 	}
 
 	if((M2M_WIFI_MODE_ATE_HIGH == u8Mode)||(M2M_WIFI_MODE_ATE_LOW == u8Mode)) {
@@ -332,16 +332,15 @@ sint8 nm_drv_init_start(void * arg)
 	ret = enable_interrupts();
 	if (M2M_SUCCESS != ret) {
 		M2M_ERR("failed to enable interrupts..\n");
-		goto ERR2;
+		goto ERR1;
 	}
 
 	return ret;
-ERR2:
+ERR1:
 	nm_bus_iface_deinit();
 #ifdef CONF_WINC_USE_SPI
 	nm_spi_deinit();
 #endif
-ERR1:
 	return ret;
 }
 

@@ -50,6 +50,9 @@
 #ifndef _NM_BSP_H_
 #define _NM_BSP_H_
 
+/* Include board-specific BSP defaults for STM32L4 (defines NM_EDGE_INTERRUPT etc.) */
+#include "nm_bsp_stm32l4.h"
+
 #define NMI_API
 /*!<
  *  Attribute used to define the memory section to map Functions in host memory.

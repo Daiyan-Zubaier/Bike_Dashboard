@@ -151,7 +151,7 @@ extern "C" {
 
 /*!
  * @ingroup     COMMONAPI
- * @fn          void m2m_memcpy(uint8* pDst, uint8* pSrc, uint32 sz);
+ * @fn          void m2m_memcpy(uint8* pDst, const uint8* pSrc, uint32 sz);
  * @brief       Copy specified number of bytes from source buffer to destination buffer.
  * @param [in]  sz
  *                  Number of data bytes to copy.
@@ -161,7 +161,7 @@ extern "C" {
  *                  Destination buffer.
  * @return      None
  */
-NMI_API void m2m_memcpy(uint8 *pDst, uint8 *pSrc, uint32 sz);
+NMI_API void m2m_memcpy(uint8 *pDst, const uint8 *pSrc, uint32 sz);
 
 /*!
  * @ingroup     COMMONAPI
@@ -253,12 +253,12 @@ NMI_API uint8 m2m_checksum(uint8 *buf, int sz);
  */
 sint8 hexstr_2_bytes(uint8 *pu8Out, uint8 *pu8In, uint8 u8SizeOut);
 
-/*!
- * @ingroup     COMMONAPI
- * @fn          void (*at_sb_printf)(const char *_format, ...);
- * @brief       Chooses which function to use in order to output debug.
- */
-NMI_API void (*at_sb_printf)(const char *_format, ...);
+// /*!
+//  * @ingroup     COMMONAPI
+//  * @fn          void (*at_sb_printf)(const char *_format, ...);
+//  * @brief       Chooses which function to use in order to output debug.
+//  */
+// extern NMI_API void (*at_sb_printf)(const char *_format, ...);
 #ifdef __cplusplus
 }
 #endif
