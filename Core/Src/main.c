@@ -12,11 +12,6 @@ UART_HandleTypeDef huart1;
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
-static void MX_GPIO_Init(void);
-static void MX_I2C1_Init(void);
-static void MX_SPI1_Init(void);
-static void MX_SPI2_Init(void);
-static void MX_USART1_UART_Init(void);
 
 int main(void)
 {
@@ -28,11 +23,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   //TODO Move to some sort of wrapper 
-  MX_GPIO_Init();
-  MX_I2C1_Init();
-  MX_SPI1_Init();
-  MX_SPI2_Init();
-  uart_init(huart1); 
+  uart_init(&huart1);
 
   while (1)
   {
@@ -43,7 +34,7 @@ int main(void)
   /* USER CODE END 3 */
 }
 
-//TODO Move code below to their own files
+//TODO Remove
 /**
   * @brief System Clock Configuration
   * @retval None
@@ -88,154 +79,129 @@ void SystemClock_Config(void)
   }
 }
 
-/**
-  * @brief I2C1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_I2C1_Init(void)
-{
+// /**
+//   * @brief I2C1 Initialization Function
+//   * @param None
+//   * @retval None
+//   */
+// static void MX_I2C1_Init(void)
+// {
 
-  /* USER CODE BEGIN I2C1_Init 0 */
+//   /* USER CODE BEGIN I2C1_Init 0 */
 
-  /* USER CODE END I2C1_Init 0 */
+//   /* USER CODE END I2C1_Init 0 */
 
-  /* USER CODE BEGIN I2C1_Init 1 */
+//   /* USER CODE BEGIN I2C1_Init 1 */
 
-  /* USER CODE END I2C1_Init 1 */
-  hi2c1.Instance = I2C1;
-  hi2c1.Init.Timing = 0x00100D14;
-  hi2c1.Init.OwnAddress1 = 0;
-  hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
-  hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
-  hi2c1.Init.OwnAddress2 = 0;
-  hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
-  hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
-  hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
-  if (HAL_I2C_Init(&hi2c1) != HAL_OK)
-  {
-    Error_Handler();
-  }
+//   /* USER CODE END I2C1_Init 1 */
+//   hi2c1.Instance = I2C1;
+//   hi2c1.Init.Timing = 0x00100D14;
+//   hi2c1.Init.OwnAddress1 = 0;
+//   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+//   hi2c1.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+//   hi2c1.Init.OwnAddress2 = 0;
+//   hi2c1.Init.OwnAddress2Masks = I2C_OA2_NOMASK;
+//   hi2c1.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+//   hi2c1.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+//   if (HAL_I2C_Init(&hi2c1) != HAL_OK)
+//   {
+//     Error_Handler();
+//   }
 
-  /** Configure Analogue filter */
-  if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
-  {
-    Error_Handler();
-  }
+//   /** Configure Analogue filter */
+//   if (HAL_I2CEx_ConfigAnalogFilter(&hi2c1, I2C_ANALOGFILTER_ENABLE) != HAL_OK)
+//   {
+//     Error_Handler();
+//   }
 
-  /** Configure Digital filter */
-  if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK)
-  {
-    Error_Handler();
-  }
+//   /** Configure Digital filter */
+//   if (HAL_I2CEx_ConfigDigitalFilter(&hi2c1, 0) != HAL_OK)
+//   {
+//     Error_Handler();
+//   }
 
-}
+// }
 
-/**
-  * @brief SPI1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_SPI1_Init(void)
-{
+// /**
+//   * @brief SPI1 Initialization Function
+//   * @param None
+//   * @retval None
+//   */
+// static void MX_SPI1_Init(void)
+// {
 
-  /* USER CODE BEGIN SPI1_Init 0 */
+//   /* USER CODE BEGIN SPI1_Init 0 */
 
-  /* USER CODE END SPI1_Init 0 */
+//   /* USER CODE END SPI1_Init 0 */
 
-  /* USER CODE BEGIN SPI1_Init 1 */
+//   /* USER CODE BEGIN SPI1_Init 1 */
 
-  /* USER CODE END SPI1_Init 1 */
-  /* SPI1 parameter configuration*/
-  hspi1.Instance = SPI1;
-  hspi1.Init.Mode = SPI_MODE_MASTER;
-  hspi1.Init.Direction = SPI_DIRECTION_2LINES;
-  hspi1.Init.DataSize = SPI_DATASIZE_4BIT;
-  hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
-  hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
-  hspi1.Init.NSS = SPI_NSS_SOFT;
-  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
-  hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
-  hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
-  hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
-  hspi1.Init.CRCPolynomial = 7;
-  hspi1.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi1.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
-  if (HAL_SPI_Init(&hspi1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN SPI1_Init 2 */
+//   /* USER CODE END SPI1_Init 1 */
+//   /* SPI1 parameter configuration*/
+//   hspi1.Instance = SPI1;
+//   hspi1.Init.Mode = SPI_MODE_MASTER;
+//   hspi1.Init.Direction = SPI_DIRECTION_2LINES;
+//   hspi1.Init.DataSize = SPI_DATASIZE_4BIT;
+//   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
+//   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
+//   hspi1.Init.NSS = SPI_NSS_SOFT;
+//   hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
+//   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
+//   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
+//   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+//   hspi1.Init.CRCPolynomial = 7;
+//   hspi1.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
+//   hspi1.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+//   if (HAL_SPI_Init(&hspi1) != HAL_OK)
+//   {
+//     Error_Handler();
+//   }
+//   /* USER CODE BEGIN SPI1_Init 2 */
 
-  /* USER CODE END SPI1_Init 2 */
+//   /* USER CODE END SPI1_Init 2 */
 
-}
+// }
 
-/**
-  * @brief SPI2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_SPI2_Init(void)
-{
+// /**
+//   * @brief SPI2 Initialization Function
+//   * @param None
+//   * @retval None
+//   */
+// static void MX_SPI2_Init(void)
+// {
 
-  /* USER CODE BEGIN SPI2_Init 0 */
+//   /* USER CODE BEGIN SPI2_Init 0 */
 
-  /* USER CODE END SPI2_Init 0 */
+//   /* USER CODE END SPI2_Init 0 */
 
-  /* USER CODE BEGIN SPI2_Init 1 */
+//   /* USER CODE BEGIN SPI2_Init 1 */
 
-  /* USER CODE END SPI2_Init 1 */
-  /* SPI2 parameter configuration*/
-  hspi2.Instance = SPI2;
-  hspi2.Init.Mode = SPI_MODE_MASTER;
-  hspi2.Init.Direction = SPI_DIRECTION_2LINES;
-  hspi2.Init.DataSize = SPI_DATASIZE_4BIT;
-  hspi2.Init.CLKPolarity = SPI_POLARITY_LOW;
-  hspi2.Init.CLKPhase = SPI_PHASE_1EDGE;
-  hspi2.Init.NSS = SPI_NSS_SOFT;
-  hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
-  hspi2.Init.FirstBit = SPI_FIRSTBIT_MSB;
-  hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
-  hspi2.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
-  hspi2.Init.CRCPolynomial = 7;
-  hspi2.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
-  hspi2.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
-  if (HAL_SPI_Init(&hspi2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN SPI2_Init 2 */
+//   /* USER CODE END SPI2_Init 1 */
+//   /* SPI2 parameter configuration*/
+//   hspi2.Instance = SPI2;
+//   hspi2.Init.Mode = SPI_MODE_MASTER;
+//   hspi2.Init.Direction = SPI_DIRECTION_2LINES;
+//   hspi2.Init.DataSize = SPI_DATASIZE_4BIT;
+//   hspi2.Init.CLKPolarity = SPI_POLARITY_LOW;
+//   hspi2.Init.CLKPhase = SPI_PHASE_1EDGE;
+//   hspi2.Init.NSS = SPI_NSS_SOFT;
+//   hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
+//   hspi2.Init.FirstBit = SPI_FIRSTBIT_MSB;
+//   hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
+//   hspi2.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+//   hspi2.Init.CRCPolynomial = 7;
+//   hspi2.Init.CRCLength = SPI_CRC_LENGTH_DATASIZE;
+//   hspi2.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+//   if (HAL_SPI_Init(&hspi2) != HAL_OK)
+//   {
+//     Error_Handler();
+//   }
+//   /* USER CODE BEGIN SPI2_Init 2 */
 
-  /* USER CODE END SPI2_Init 2 */
+//   /* USER CODE END SPI2_Init 2 */
 
-}
+// }
 
-
-/**
-  * @brief GPIO Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_GPIO_Init(void)
-{
-  /* USER CODE BEGIN MX_GPIO_Init_1 */
-
-  /* USER CODE END MX_GPIO_Init_1 */
-
-  /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOC_CLK_ENABLE();
-  __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOB_CLK_ENABLE();
-
-  /* USER CODE BEGIN MX_GPIO_Init_2 */
-
-  /* USER CODE END MX_GPIO_Init_2 */
-}
-
-/* USER CODE BEGIN 4 */
-
-/* USER CODE END 4 */
 
 /**
   * @brief  This function is executed in case of error occurrence.
