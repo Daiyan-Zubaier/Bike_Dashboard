@@ -1,8 +1,11 @@
 #include "winc1500.h"
-#include "wifi.h"
+#include "driver/include/m2m_wifi.h"
+#include "bsp/include/nm_bsp.h"
 #include "private.h"
+#include "ors_client.h"  
+#include <string.h>  
 
-Error_Codes winc1500_init(const Winc_Params *winc_params) {
+Error_Codes winc1500_init(Winc_Params *winc_params) {
   int8_t ret = M2M_SUCCESS;
 
   ret = nm_bsp_init();  
@@ -23,17 +26,9 @@ Error_Codes winc1500_init(const Winc_Params *winc_params) {
     return MODULE_ERROR;
   }
 
-  /* Initialize sockets */
-  ret = socketInit();
-  if (ret != M2M_SUCCESS) {
-    return MODULE_ERROR;
-  }
 
-  ret = socketInit(); 
-  if (ret != M2M_SUCCESS) {
-    return MODULE_ERROR; 
-  }
-  registerSocketCallback(socket_callback, resolve_callback);
+  socketInit();
+  registerSocketCallback(socket_callback, NULL);
   
   return MODULE_SUCCESS;
 }

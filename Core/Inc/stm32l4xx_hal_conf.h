@@ -253,6 +253,8 @@
 /**
   * @brief Include module's header file
   */
+#include "stm32l4xx.h"
+#include "stm32l4xx_hal_def.h"
 
 #ifdef HAL_RCC_MODULE_ENABLED
   #include "stm32l4xx_hal_rcc.h"

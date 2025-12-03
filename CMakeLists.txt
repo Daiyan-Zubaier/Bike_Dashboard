@@ -41,7 +41,7 @@ include_directories(
     # ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32L4xx_HAL_Driver/Inc/Legacy
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/CMSIS/Device/ST/STM32L4xx/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/CMSIS/Include
-    ${CMAKE_CURRENT_SOURCE_DIR}/Modules/inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Modules/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Common/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/Drivers/WINC1500
     ${WINC1500_INCLUDE_DIRS}
@@ -102,7 +102,7 @@ endforeach()
 
 # Module sources
 file(GLOB MODULE_SOURCES
-    "${CMAKE_CURRENT_SOURCE_DIR}/Modules/src/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Modules/src/*.c"
 )
 
 # WINC1500 Driver sources 

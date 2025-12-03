@@ -5,8 +5,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#include "stm32l4xx_hal.h"
 #include "gps.h"
-#include "stm32l4xx_hal_uart.h"
 
 #define PI 3.14159265358979323846
 #define EARTH_RADIUS 6378.0 * 1000.0
@@ -59,15 +59,15 @@ static double s_calculate_speed(double delta_distance, double delta_time) {
   return delta_distance / delta_time; 
 }
 
-static bool s_parse_nmea_sentence(char *str) {
+static bool s_parse_nmea_sentence(const char *str) {
   int matched = sscanf(str, "$GPRMC,%lf,%c,%lf,%c,%lf,%c,%lf",
-                        s_internal_gps.utc_time,
-                        s_internal_gps.status,
-                        s_internal_gps.lat,
-                        s_internal_gps.north_south,
-                        s_internal_gps.lon,
-                        s_internal_gps.east_west,
-                        s_internal_gps.ground_speed);
+                        &s_internal_gps.utc_time,
+                        &s_internal_gps.status,
+                        &s_internal_gps.lat,
+                        &s_internal_gps.north_south,
+                        &s_internal_gps.lon,
+                        &s_internal_gps.east_west,
+                        &s_internal_gps.ground_speed);
   if (matched < 7)
     return false;
   
@@ -83,7 +83,7 @@ static bool s_parse_nmea_sentence(char *str) {
 uint8_t gps_init(GpsData *data) { 
   data->speed = 0;  
   data->latitude = 0; 
-  data->longtitude = 0; 
+  data->longitude = 0; 
   data->time = 0; 
 
   s_internal_gps = (GpsInternalState) {
@@ -96,6 +96,7 @@ uint8_t gps_init(GpsData *data) {
     .ground_speed = 0.0,
   }; 
 
+  return 0;
 }
 
 /* Will probably have to do some UART stuff rather than passing in a pointer to a message */
